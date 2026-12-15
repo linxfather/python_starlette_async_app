@@ -1,0 +1,7 @@
+/node_modules
+/dev
+/.venv
+/.vscode
+/logs/*.cookie
+__pycache__
+

@@ -1,0 +1,16 @@
+[MAIN]
+init-hook='import sys; sys.path.append(".")'
+[MESSAGES CONTROL]
+disable=
+    missing-module-docstring,
+    missing-class-docstring,
+    missing-function-docstring,
+    consider-using-f-string,
+    duplicate-string-formatting-argument,
+    line-too-long,
+    anomalous-backslash-in-string,
+    too-few-public-methods,
+    unused-argument,
+    invalid-name,
+    global-statement,
+    broad-exception-caught
