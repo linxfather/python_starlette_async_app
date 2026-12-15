@@ -4,6 +4,14 @@
 
 touch_init() {
     local dir="$1"
+    local base
+    base=$(basename "$dir")
+
+    if [[ "$base" == __* ]]; then
+        echo "SKIP $dir"
+        return 0
+    fi
+
     local file="$dir/__init__.py"
     if [ ! -f "$file" ]; then
         touch "$file"
