@@ -1,0 +1,26 @@
+#!/bin/bash
+# - bash bin/project py_init_dir_modules
+#      create __init__.py at root and src dirs
+
+touch_init() {
+    local dir="$1"
+    local file="$dir/__init__.py"
+    if [ ! -f "$file" ]; then
+        touch "$file"
+        echo "INIT $dir"
+    else
+        echo "OK $dir"
+    fi
+}
+
+if [ "$1" = 'py_init_dir_modules' ]; then
+    touch_init .
+    touch_init src
+    while IFS= read -r -d '' dir; do
+        touch_init $dir
+    done < <(find "src" -mindepth 1 -type d -print0)
+    exit
+fi
+
+
+
